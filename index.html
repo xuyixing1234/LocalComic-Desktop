@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>本地漫画</title>
+  <link rel="stylesheet" href="shared/base.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="comic">
+  <div class="app-shell">
+    <header class="titlebar">
+      <div class="brand"><span class="brand-dot"></span><span>本地漫画</span><span class="subtitle">CBZ / ZIP / PDF / 图片文件夹</span></div>
+      <div class="window-controls">
+        <button id="winMin">─</button><button id="winMax">□</button><button id="winClose" class="close">×</button>
+      </div>
+    </header>
+    <div class="main">
+      <aside class="sidebar">
+        <div class="nav-item active" data-tab="home"><span class="ico">▤</span>书架</div>
+        <div class="nav-item" data-tab="favorite"><span class="ico">♥</span>收藏</div>
+        <div class="nav-item" data-tab="import"><span class="ico">＋</span>导入</div>
+        <div class="sidebar-foot">纯本地运行<br/>不复制、不上传你的漫画</div>
+      </aside>
+      <section class="content">
+        <div class="toolbar">
+          <span class="tb-count" id="shelfCount"></span>
+          <div class="spacer"></div>
+          <div class="search"><span class="search-icon">⌕</span><input id="searchInput" placeholder="搜索书名或路径" /></div>
+          <button class="btn tool" id="sortBtn" title="切换排序方式"><span class="tb-ico">⇅</span><span id="sortLabel">默认排序</span></button>
+          <button class="btn primary import" id="importBtn"><span class="tb-ico">＋</span>导入漫画</button>
+        </div>
+        <div class="chip-row" id="filterRow"></div>
+        <div class="scroll-area" id="listArea"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="statusbar" id="statusbar"><span id="statSeries">系列 0</span><span id="statChapters">章节 0</span><span id="statPages">总页数 0</span></div>
+
+  <div id="reader" class="reader hidden">
+    <div class="reader-bar" id="readerBar">
+      <button class="rbtn back" id="readerBack" title="返回书架（Esc）">←</button>
+      <div class="reader-title">
+        <span class="rt1" id="readerTitle"></span>
+        <span class="rt2" id="readerSub"></span>
+      </div>
+      <div class="rd-spacer"></div>
+      <div class="reader-modes">
+        <button data-mode="vertical" class="on">长图</button><button data-mode="horizontal">单页</button><button data-mode="double">双页</button>
+      </div>
+      <button class="rbtn" id="readerRtl" title="切换阅读方向">右→左</button>
+      <button class="rbtn" id="readerToc" title="章节目录">目录</button>
+      <button class="rbtn" id="readerFit" title="切换适应方式">适应宽度</button>
+      <button class="rbtn icon" id="readerNight" title="夜间模式">◐</button>
+      <div class="reader-win">
+        <button id="readerMin" title="最小化">─</button><button id="readerMax" title="最大化 / 还原">□</button><button id="readerClose" class="close" title="关闭窗口">×</button>
+      </div>
+    </div>
+
+    <div class="reader-body" id="readerBody"><div class="comic-scroll" id="comicScroll"></div></div>
+
+    <div class="reader-bottom" id="readerBottom">
+      <div class="rb-side">
+        <button class="rbtn ghost" id="prevChapter" title="上一话">‹ 上一话</button>
+        <button class="rbtn ghost" id="prevPage" title="上一页">上一页</button>
+      </div>
+      <div class="rb-center">
+        <span id="pageInfo" class="page-info">—</span>
+        <div class="rb-track"><i id="readerProgress"></i></div>
+      </div>
+      <div class="rb-side right">
+        <button class="rbtn ghost" id="nextPage" title="下一页">下一页</button>
+        <button class="rbtn ghost" id="nextChapter" title="下一话">下一话 ›</button>
+      </div>
+    </div>
+
+    <div class="reader-panel hidden" id="tocPanel"></div>
+  </div>
+
+  <script src="shared/vendor/jszip.min.js"></script>
+  <script src="shared/vendor/pdfjs/pdf.min.js"></script>
+  <script src="shared/ui.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

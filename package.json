@@ -1,0 +1,9 @@
+{
+  "name": "local-comic-desktop",
+  "productName": "本地漫画",
+  "version": "1.0.0",
+  "description": "本地漫画阅读器 Windows 桌面版",
+  "main": "main.js",
+  "author": "Local Media Desktop",
+  "license": "MIT"
+}
